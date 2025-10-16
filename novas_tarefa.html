@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Tarefa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #d4edda, #a8e6a3);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    nav {
+      background: linear-gradient(to right, #28a745, #2ecc71);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 5px 10px;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+      background: linear-gradient(to bottom, #ffffff, #d4f5d4);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,128,0,0.3);
+      max-width: 500px;
+      width: 90%;
+      margin: 40px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2 {
+      color: #155724;
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 26px;
+    }
+
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-top: 10px;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #196f3d;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #28a745;
+      outline: none;
+      width: 100%;
+      transition: box-shadow 0.3s, border 0.3s;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      box-shadow: 0 0 5px #28a745;
+      border: 1px solid #1e7e34;
+    }
+
+    button {
+      padding: 14px;
+      background: linear-gradient(to right, #28a745, #2ecc71);
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #1e7e34, #27ae60);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="home.html">Início</a>
+    <a href="novas_tarefa.html">Novas tarefas</a>
+    <a href="tarefa.php">Tarefas</a>
+    <a href="index.html">Sair</a>
+  </nav>
+
+  <div class="container">
+    <h2>Cadastrar Tarefa</h2>
+
+    <form action="enviar_tarefa.php" method="POST">
+      <label for="nome_tarefa">Tarefa:</label>
+      <input type="text" id="nome_tarefa" name="nome_tarefa" placeholder="Nome da tarefa" required>
+
+      <label for="assunto">Descrição:</label>
+      <input type="text" id="assunto" name="assunto" placeholder="Descrição da tarefa" required>
+
+      <label for="status">Status:</label>
+      <select id="status" name="status" required>
+        <option value="">Selecione</option>
+        <option value="pendente">Pendente</option>
+        <option value="em andamento">Em andamento</option>
+        <option value="concluida">Concluída</option>
+      </select>
+
+      <label for="prazo">Prazo:</label>
+      <input type="date" id="prazo" name="prazo" required>
+
+      <button type="submit">Salvar</button>
+    </form>
+  </div>
+</body>
+</html>
